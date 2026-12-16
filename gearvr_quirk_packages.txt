@@ -1,0 +1,7 @@
+# Packages that must stay INSTALLED but DISABLED.
+#
+# Currently empty: after fixing the Meta apps (see gearvr_meta_fix.txt) the
+# Oculus app runs normally, so nothing has to be disabled. If you ever need to
+# hide a package from the VR system without removing it, add it here.
+#
+# Both "disable" and "enable" make sure listed packages are installed and disabled.

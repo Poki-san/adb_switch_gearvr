@@ -1,0 +1,16 @@
+# Package that system_server re-enables on its own when the headset is docked.
+#
+# GearVrManagerService (inside system_server) force-enables
+# com.samsung.android.hmt.vrsvc as soon as the Gear VR dock is detected and then
+# starts its VR activity, which is why "pm disable-user" alone does not keep the
+# phone in normal mode.
+#
+# Such a package is therefore removed for user 0:
+#   pm uninstall -k --user 0 <package>      (switch off)
+#   pm install-existing --user 0 <package>  (switch on)
+#
+# "-k" keeps the application data and the APK stays in /system, so nothing is
+# lost. A per-user uninstall also drops component registrations and settings
+# defaults, so the script saves them to .gearvr_state and restores them on
+# "enable" (notification listener, vr_setupwizard_completed, runtime permissions).
+com.samsung.android.hmt.vrsvc

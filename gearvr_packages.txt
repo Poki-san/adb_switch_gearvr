@@ -1,0 +1,14 @@
+# Extra packages disabled with "pm disable-user --user 0" (optional).
+#
+# One package per line. Empty lines and lines starting with "#" are ignored.
+# Missing packages are skipped, so it is safe to keep entries that are not
+# installed on a particular phone.
+#
+# By default this list is empty on purpose: only the Gear VR service itself is
+# switched (see gearvr_strong_packages.txt). Oculus apps, the Samsung VR setup
+# wizard and NOLO are NOT touched, because they are needed when Gear VR is
+# switched back on and because Oculus refuses to run when its system driver is
+# disabled ("Access denied. Caller is not trusted").
+#
+# Legacy package name, present on some older phones only.
+com.samsung.android.hmt.vrshell

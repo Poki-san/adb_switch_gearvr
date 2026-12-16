@@ -1,0 +1,19 @@
+# Meta/Facebook apps whose Play Store UPDATES break Gear VR.
+#
+# The Oculus app (com.oculus.horizon) queries first-party settings through
+# com.facebook.oxygen.preloads, i.e. the Meta App Installer/Manager
+# (com.facebook.system / com.facebook.appmanager). Updated builds (141.x) ship a
+# trusted-signature list that does NOT include the Oculus signing key, so the
+# query throws:
+#   SecurityException: Access denied. Caller is not trusted:
+#   TrustedCallerInfo{isTrusted=false, signature=Sr9m..., ...}
+# and the Oculus app crashes on every launch (black screen in VR).
+#
+# Reverting these two apps to their factory (preloaded) versions fixes it:
+#   adb shell pm uninstall com.facebook.system
+#   adb shell pm uninstall com.facebook.appmanager
+# ("pm uninstall" without --user on a preloaded app removes only the update).
+#
+# Keep them at factory version and do not let Play Store update them again.
+com.facebook.system
+com.facebook.appmanager
